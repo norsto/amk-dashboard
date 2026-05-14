@@ -1,0 +1,74 @@
+/*
+ * page.module.css - Dashbordgridlayout
+ *
+ * Definerer det 20-kolonne × 12-rad CSS Grid-et som posisjonerer alle dashbordpaneler.
+ * Grid-et speiler InfoModal-overlegggriddet (InfoModal.module.css) slik at
+ * modal-boksplasseringer er perfekt justert med panelene de beskriver.
+ *
+ * Gridområder (kolonne / rad):
+ *  .answerTime            kol 1–9   rad 1–7   (øverst til venstre, høyt panel)
+ *  .clock                 kol 10–14  rad 1–4   (midtre topp)
+ *  .messages              kol 15–20  rad 1–4   (øverst til høyre)
+ *  .incomingCallsAndQueue kol  1–9   rad 8–12  (nederst til venstre, to kort side ved side)
+ *  .chart                 kol 10–20  rad 5–12  (nederst til høyre, hoved-prognosediagram)
+ *
+ * Gap- og padding-verdiene bruker rem slik at de skalerer med den
+ * visningsrelative rotskriftstørrelsen definert i globals.css.
+ */
+
+/* Ytre gridbeholder */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 0.75rem; /* avstand mellom alle gridceller */
+    padding: 1.25rem; /* luft mellom innhold og nettleserkant */
+    height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    background-color: var(--dashboard);
+    overflow: hidden;
+}
+
+/* Panelplasseringer */
+
+/* Svartidspanel: opptar venstre to tredjedeler av øvre seksjon */
+.answerTime {
+    grid-column: 1 / 10;
+    grid-row: 1 / 8;
+}
+
+/* Direktevisning av klokke: midtre toppstripe */
+.clock {
+    grid-column: 10 / 15;
+    grid-row: 1 / 5;
+}
+
+/* HDO-meldingspanel: høyre toppstripe */
+.messages {
+    grid-column: 15 / 21;
+    grid-row: 1 / 5;
+}
+
+/*
+ * Nedre venstre flexrad med IncomingCalls + Queues side om side.
+ * Hvert barn-div får flex: 1 slik at de deler tilgjengelig bredde likt.
+ */
+.incomingCallsAndQueue > div {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+.incomingCallsAndQueue {
+    display: flex;
+    gap: 0.75rem;
+    grid-column: 1 / 10;
+    grid-row: 8 / 13;
+}
+
+/* Prognosediagram: høyre to tredjedeler av nedre seksjon */
+.chart {
+    grid-column: 10 / 21;
+    grid-row: 5 / 13;
+}

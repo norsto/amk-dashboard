@@ -1,0 +1,96 @@
+/* globals.css
+ * Global stilark for AMK Sentral-dashbordet.
+ *
+ * Seksjoner
+ *  1. Tailwind-import
+ *  2. Designtoken-egendefinerte egenskaper (:root)
+ *  3. Tailwind @theme inline-blokk (kobler tokens til Tailwind-klasser)
+ *  4. Body-tilbakestilling
+ *  5. InfoModal-uthevingsregler (løfter komponenter over overlegget)
+ *  6. Responsiv rotskriftstørrelse
+ */
+
+@import "tailwindcss";
+
+/*1. Designtokens */
+:root {
+  /* Bakgrunnsfarger */
+  --dashboard: #010F40; /* Ytterste dashbordbakgrunn */
+  --components: #01266A;  /* Komponentbakgrunn */
+
+  /* Tekst- og tabellfarger */
+  --off-white: #F7F7F7; /* Tekst på mørk bakgrunn, tabellbakgrunn */
+  --table-grey: #D9D9D9; /* Tabellhode / annenhver rad */
+  --off-black: #020202; /* Tekst på lys bakgrunn */
+
+  /* UI-aksenter */
+  --modal: #8B8B8B; /* Halvgjennomsiktig overlegg bak InfoModal */
+  --alert-triangle: #E44612; /* Advarsel/feil-ikon */
+
+  /* Typografiskala (rem-verdier forutsetter 0.833vw-trikset for rotskrift nedenfor) */
+  --header-1: 2.5rem; /* 40 px ved 16 px base - h1 overskrifter */
+  --header-2: 2.25rem; /* 36 px - h2 overskrifter */
+  --header-3-and-legend: 2rem; /* 32 px - diagramaksetekster og legend-tekst */
+  --body-text: 1.75rem; /* 28 px - tabellceller og verktøytips */
+
+  /* Skriftfamilie (injisert av next/font i layout.tsx) */
+  --font-primary: var(--font-plus-jakarta-sans);
+
+  /* Skriftvekter */
+  --header-1-weight: 800;
+  --header-2-weight: 600;
+
+  /* Ikonstørrelse (lucide-react-ikoner) */
+  --icon-size: 3rem;
+}
+
+/* 2. Tailwind @theme-kobling */
+@theme inline {
+  /* Gjør fontvariabelen tilgjengelig for Tailwinds `font-sans`-klasse. */
+  --font-sans: var(--font-plus-jakarta-sans);
+}
+
+/* 3. Body-tilbakestilling */
+body {
+  background: var(--dashboard);
+  color: var(--foreground);
+  font-family: var(--font-primary), sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;   /* Dashbordet er et fast grid - ingen sidescrolling. */
+  height: 100%;
+  width: 100%;
+}
+
+/* 4. InfoModal-uthevingsregler */
+/*
+ * Når en InfoModal er åpen, legger DashboardRuntime til en klasse som
+ * `modal-highlight-chart` på <body>. Reglene nedenfor bruker den klassen
+ * kombinert med data-area-attributtet på gridceller for å løfte den relevante
+ * komponenten over det halvgjennomsiktige overlegget (z-index: 100) slik at
+ * brukeren kan se hvilken panel modalen forklarer.
+ *
+ * data-area-verdier settes i DashboardRuntime.tsx:
+ *   data-area="chart" -> PrognosisChartContainer
+ *   data-area="incoming" -> IncomingCallsContainer
+ *   data-area="queue" -> QueuesContainer
+ */
+body.modal-highlight-chart [data-area="chart"],
+body.modal-highlight-incoming [data-area="incoming"],
+body.modal-highlight-queues [data-area="queue"] {
+  position: relative;
+  z-index: 200;   /* Må overstige modal-overleggets z-index */
+}
+
+/* 5. Responsiv rotskrift */
+/*
+ * Skalerer alle rem-verdier med visningsbredde slik at dashbordet ser identisk
+ * ut på alle 16:9-skjermer. min()-taket forhindrer at teksten vokser ubegrenset
+ * på ultrabrede skjermer.
+ *
+ * Ved 1920 px bredde: 0.833vw ≈ 16 px -> 1 rem = 16 px (designgrunnlinje).
+ * Ved 1280 px bredde: 0.833vw ≈ 10.7 px -> alt skaleres ned proporsjonalt.
+ */
+html {
+  font-size: min(0.833vw, 16px);
+}

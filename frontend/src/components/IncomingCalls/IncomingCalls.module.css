@@ -1,0 +1,70 @@
+.container {
+    border-radius: 0.25rem;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    background-color: var(--components);
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 85%;
+    margin: 0 auto;
+    color: var(--off-white);
+    height: 5.5rem;
+}
+
+.heading {
+    font-size: var(--header-1);
+    font-weight: var(--header-1-weight);
+}
+
+.infoButton {
+    line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.infoIcon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--off-white);
+}
+
+.table {
+    width: 85%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.row {
+    height: 4rem;
+    box-sizing: border-box;
+}
+
+.row:nth-child(odd) {
+    background-color: var(--off-white);
+}
+
+.row:nth-child(even) {
+    background-color: var(--table-grey);
+}
+
+.label,
+.count {
+    padding: 0.6rem 1rem;
+    font-size: var(--header-2);
+    font-weight: var(--header-2-weight);
+    color: var(--off-black);
+}
+
+.count {
+    text-align: right;
+}

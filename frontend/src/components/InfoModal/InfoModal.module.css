@@ -1,0 +1,114 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(139, 139, 139, 0.85);
+    backdrop-filter: blur(2px);
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 0.75rem;
+    padding: 1.25rem;
+    z-index: 100;
+}
+
+/* PrognosisChart/Prognose infoboks posisjon */
+.modal[data-position="left"][data-vertical="center"] .box { 
+    grid-column: 1 / 10; 
+    grid-row: 1 / 13; 
+}
+
+/* Incoming/Inngående infoboks posisjon */
+.modal[data-position="center"][data-vertical="bottom"] .box { 
+    grid-column: 6 / 14; 
+    grid-row: 8 / 12; 
+}
+
+/* Queues/Køer infoboks posisjon*/
+.modal[data-position="right"][data-vertical="center"] .box { 
+    grid-column: 10 / 20; 
+    grid-row: 6 / 13; 
+}
+
+.box {
+    background: var(--off-white);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    width: 90%;
+    color: var(--off-black);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: var(--header-1);
+    font-weight: var(--header-1-weight);
+    margin: 0;
+    color: var(--off-black);
+}
+
+.close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--off-black);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeIcon {
+    height: var(--icon-size);
+    width: var(--icon-size);
+}
+
+.body {
+    font-size: var(--body-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--off-black);
+}
+
+.body p {
+    margin: 0;
+}
+
+.body ul {
+    margin: 0.25rem 0 0.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0 0 0 1rem;
+}
+
+.body p + p,
+.body ul + p {
+    margin-top: 0.75rem;
+}
+
+.ok {
+    background: var(--components);
+    color: var(--off-white);
+    border: none;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    height: 5rem;
+    width: 14rem;
+    font-size: var(--body-text);
+    font-weight: var(--header-2-weight);
+    cursor: pointer;
+    align-self: center;
+    margin-top: auto;
+}
+
+.ok:hover {
+    opacity: 0.7;
+}
